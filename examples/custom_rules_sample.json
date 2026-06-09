@@ -1,0 +1,28 @@
+[
+  {
+    "name": "限制香港港单箱重量",
+    "code": "CUS-HKG-001",
+    "type": "condition",
+    "level": "WARNING",
+    "condition": {
+      "port_of_discharge": "HKG",
+      "gross_weight": {"op": "gt", "value": 20.0}
+    },
+    "message": "香港港卸货的箱子超过20吨",
+    "suggestion": "请确认香港港码头是否有重型设备作业能力",
+    "enabled": true
+  },
+  {
+    "name": "高值货物限层",
+    "code": "CUS-VAL-001",
+    "type": "condition",
+    "level": "WARNING",
+    "condition": {
+      "operator": "MAERSK",
+      "tier": {"op": "gt", "value": 85}
+    },
+    "message": "马士基高值货配载在顶层，建议核实风险",
+    "suggestion": "如为高值货物建议配载在中层位置减少损坏风险",
+    "enabled": false
+  }
+]
