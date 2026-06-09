@@ -52,7 +52,9 @@ def _load_and_validate(stowage_file: str, vessel_file: Optional[str],
 
     custom_rules = get_enabled_rules()
     if rules_file:
-        custom_rules.extend(read_custom_rules(rules_file))
+        external_rules = read_custom_rules(rules_file)
+        external_rules = [r for r in external_rules if r.get("enabled", True)]
+        custom_rules.extend(external_rules)
 
     result = run_all_validations(vessel, containers, custom_rules)
     return result

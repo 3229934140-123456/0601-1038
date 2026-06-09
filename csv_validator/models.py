@@ -54,10 +54,13 @@ class Container:
     port_of_discharge: Optional[str] = None
     operator: Optional[str] = None
     remarks: Optional[str] = None
+    vessel_name: Optional[str] = None
+    voyage_no: Optional[str] = None
+    departure_date: Optional[str] = None
 
     @property
     def position_key(self) -> str:
-        return f"{self.bay:03d}{self.row:02d}{self.tier:02d}"
+        return f"{self.bay:03d}{self.row:03d}{self.tier:03d}"
 
     @property
     def side(self) -> str:
@@ -89,6 +92,9 @@ class Container:
             "UN编号": self.un_no,
             "卸货港": self.port_of_discharge,
             "船公司": self.operator,
+            "船名": self.vessel_name,
+            "航次": self.voyage_no,
+            "开航日期": self.departure_date,
             "备注": self.remarks,
         }
 
@@ -105,7 +111,7 @@ class Vessel:
     reefer_plugs: Dict[str, bool] = field(default_factory=dict)
 
     def has_reefer_plug(self, bay: int, row: int, tier: int) -> bool:
-        key = f"{bay:03d}{row:02d}{tier:02d}"
+        key = f"{bay:03d}{row:03d}{tier:03d}"
         return self.reefer_plugs.get(key, False)
 
 

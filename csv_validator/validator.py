@@ -324,7 +324,8 @@ def run_all_validations(vessel: Vessel, containers: List[Container], custom_rule
 
     if custom_rules:
         for rule in custom_rules:
-            result.issues.extend(apply_custom_rule(containers, vessel, rule))
+            if rule.get("enabled", True):
+                result.issues.extend(apply_custom_rule(containers, vessel, rule))
 
     result.total_weight = sum(c.gross_weight for c in containers)
     result.port_side_weight = sum(c.gross_weight for c in containers if c.side == "PORT")
